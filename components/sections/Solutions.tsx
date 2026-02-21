@@ -50,10 +50,12 @@ function TiltCard({
   children,
   className = '',
   style = {},
+  onClick, // ✅ Added onClick here
 }: {
   children: React.ReactNode
   className?: string
   style?: React.CSSProperties
+  onClick?: () => void // ✅ Added onClick type definition here
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0, gx: '50%', gy: '50%' })
@@ -75,6 +77,7 @@ function TiltCard({
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
+      onClick={onClick} // ✅ Passed onClick to the DOM element
       animate={{ rotateX: tilt.x, rotateY: tilt.y }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
       style={{ transformStyle: 'preserve-3d', perspective: 800, ...style }}
