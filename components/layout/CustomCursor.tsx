@@ -58,7 +58,6 @@ export default function CustomCursor() {
     <div className="pointer-events-none fixed inset-0 z-[9999]" aria-hidden>
       {/* Dot */}
       <motion.div
-        style={{ x: dotX, y: dotY }}
         className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
         animate={{
           width: isClicking ? 6 : isPointer ? 0 : 8,
@@ -76,7 +75,6 @@ export default function CustomCursor() {
 
       {/* Ring */}
       <motion.div
-        style={{ x: ringX, y: ringY }}
         className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F15A24]"
         animate={{
           width: isClicking ? 20 : isPointer ? 44 : 32,
@@ -88,6 +86,10 @@ export default function CustomCursor() {
             : '0 0 0 transparent',
         }}
         transition={{ duration: 0.2 }}
+        style={{ 
+          x: ringX, 
+          y: ringY 
+        }}
       />
     </div>
   )
