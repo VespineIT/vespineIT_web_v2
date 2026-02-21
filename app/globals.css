@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────── */
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Light */
+  --bg:         #F5F3EF;
+  --bg2:        #ECEAE4;
+  --bg3:        #E2DFD8;
+  --surface:    #FFFFFF;
+  --surface2:   #F8F7F4;
+  --lift:       #F0EDE7;
+  --rim:        #0A0A0F;
+  --rimsoft:    rgba(10,10,15,0.55);
+  --border:     rgba(10,10,15,0.09);
+  --border2:    rgba(10,10,15,0.18);
+  --accent:     #F15A24;
+  --accent-lo:  rgba(241,90,36,0.12);
+  --accent-dim: #C44318;
+  --glow:       rgba(241,90,36,0.20);
+  --shadow:     0 2px 30px rgba(10,10,15,0.07);
+  --shadow-xl:  0 12px 60px rgba(10,10,15,0.14);
+}
+
+.dark {
+  --bg:         #050507;
+  --bg2:        #0D0D12;
+  --bg3:        #131319;
+  --surface:    #0D0D12;
+  --surface2:   #131319;
+  --lift:       #1A1A22;
+  --rim:        #F0EEE8;
+  --rimsoft:    rgba(240,238,232,0.5);
+  --border:     rgba(240,238,232,0.06);
+  --border2:    rgba(240,238,232,0.12);
+  --accent:     #F15A24;
+  --accent-lo:  rgba(241,90,36,0.10);
+  --accent-dim: #FF7A44;
+  --glow:       rgba(241,90,36,0.18);
+  --shadow:     0 2px 40px rgba(0,0,0,0.5);
+  --shadow-xl:  0 12px 80px rgba(0,0,0,0.7);
+}
+
+/* ── Reset & Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--rim);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Show normal cursor on touch devices */
+@media (hover: none) {
+  html { cursor: auto; }
+  * { cursor: auto !important; }
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* ── Selection ─────────────────────────────────────── */
+::selection { background: var(--accent); color: #fff; }
+
+/* ── Typography ────────────────────────────────────── */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono);    }
+
+/* ── Film Grain ────────────────────────────────────── */
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 9998;
+  animation: grain 0.3s steps(1) infinite;
+}
+
+/* ── Gradient text ─────────────────────────────────── */
+.text-accent-gradient {
+  background: linear-gradient(135deg, var(--accent) 0%, #FF9060 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow border ───────────────────────────────────── */
+.glow-border {
+  box-shadow: 0 0 0 1px var(--border2), 0 0 30px var(--glow);
+}
+
+/* ── Card hover tilt ───────────────────────────────── */
+.tilt-card {
+  transform-style: preserve-3d;
+  transform: perspective(800px);
+  transition: transform 0.15s ease;
+}
+
+/* ── Clip reveal ───────────────────────────────────── */
+.clip-wrap {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* ── Horizontal marquee ────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+}
+.marquee-l { animation: scrollLeft 30s linear infinite; }
+.marquee-r { animation: scrollRight 26s linear infinite; }
+
+/* ── Orange line accent ────────────────────────────── */
+.orange-rule {
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 12px;
+  border-radius: 1px;
+}
+
+/* ── Section fade-up via CSS (for JS-disabled fallback) */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── No-scroll ─────────────────────────────────────── */
+.no-scroll { overflow: hidden; }
+
+/* ── Hide scrollbar ────────────────────────────────── */
+.hide-scroll::-webkit-scrollbar { display: none; }
+.hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Orange focus ring ─────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Blueprint grid BG ─────────────────────────────── */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Dot pattern BG ────────────────────────────────── */
+.dot-pattern {
+  background-image: radial-gradient(circle, var(--border2) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── Section spacings ──────────────────────────────── */
+.section-pad { padding: 7rem 1.5rem; }
+@media (max-width: 768px) {
+  .section-pad { padding: 4rem 1.25rem; }
+  html { font-size: 15px; }
+}
+
+/* ── Radial glow ───────────────────────────────────── */
+.radial-glow {
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, var(--glow), transparent 70%);
+}
+
+/* ── Custom cursor shape ───────────────────────────── */
+* { cursor: none !important; }
+@media (hover: none) { * { cursor: auto !important; } }
